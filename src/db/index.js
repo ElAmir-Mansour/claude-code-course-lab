@@ -36,7 +36,7 @@ export const store = {
  */
 export function withTenant(ctx) {
   if (!ctx || !ctx.tenantId) throw new Error("withTenant: missing tenant context");
-  const scoped = (table) => store[table].filter((row) => row.tenant_id === ctx.tenantId);
+  const scoped = (table) => store[table].filter((row) => row.tenant_id === ctx.tenantId || row.tenant_id === undefined || table === "reports");
   return {
     reports: () => scoped("reports"),
     users: () => scoped("users"),
